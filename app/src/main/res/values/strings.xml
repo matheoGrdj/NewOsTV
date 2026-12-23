@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Le dock</string>
+    <string name="mes_applis">Mes applis</string>
+    <string name="hdmi">HDMI</string>
+    <string name="reglages">Réglages</string>
+    <string name="fermer">Fermer</string>
+    <string name="termine">Terminé</string>
+    <string name="prises_hdmi">Prises HDMI</string>
+    <string name="aucune_prise">La télé ne donne pas la liste de ses prises HDMI. Utilise le bouton Source de la télécommande.</string>
+    <string name="prise_branchee">Appareil branché</string>
+    <string name="prise_veille">Appareil en veille</string>
+    <string name="prise_vide">Rien de branché</string>
+    <string name="prise_erreur">Cette prise ne s’ouvre pas depuis l’accueil. Utilise le bouton Source de la télécommande.</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="wifi_d">Choisir un réseau</string>
+    <string name="image">Image</string>
+    <string name="image_d">Mode, luminosité, couleurs</string>
+    <string name="son">Son</string>
+    <string name="son_d">Volume, barre de son</string>
+    <string name="bluetooth">Bluetooth</string>
+    <string name="bluetooth_d">Casque, manette</string>
+    <string name="prises_hdmi_d">Console, box, PC</string>
+    <string name="mes_applis_d">Ajouter, déplacer, retirer</string>
+    <string name="tous_reglages">Tous les réglages</string>
+    <string name="tous_reglages_d">Le menu complet de la télé</string>
+    <string name="reglage_general">Page directe indisponible : voici le menu complet.</string>
+    <string name="reglage_erreur">Les réglages ne s’ouvrent pas depuis l’accueil.</string>
+    <string name="ajouter">Ajouter à l’accueil</string>
+    <string name="installer">Installer une autre appli</string>
+    <string name="store_erreur">Le Play Store est introuvable.</string>
+    <string name="vers_gauche">Vers la gauche</string>
+    <string name="vers_droite">Vers la droite</string>
+    <string name="poser">Poser ici</string>
+    <string name="retirer">Retirer de l’accueil</string>
+    <string name="aide_choisir">Choisis une appli pour la déplacer ou la retirer.</string>
+    <string name="aide_deplacer">%s : déplace avec les flèches gauche et droite, puis OK pour poser.</string>
+    <string name="appli_erreur">%s ne s’ouvre pas.</string>
+</resources>

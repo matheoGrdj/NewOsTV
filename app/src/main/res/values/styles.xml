@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Accueil" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/fond</item>
+        <item name="android:colorAccent">@color/sable</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="Texte">
+        <item name="android:textColor">@color/blanc</item>
+        <item name="android:fontFamily">@font/outfit_medium</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Bouton" parent="Texte">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bouton</item>
+        <item name="android:textColor">@color/bouton_texte</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/bouton_texte</item>
+    </style>
+</resources>

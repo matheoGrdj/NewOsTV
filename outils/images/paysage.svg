@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4456"></stop><stop offset=".55" stop-color="#4f8f92"></stop><stop offset="1" stop-color="#f6bd86"></stop></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99f77"></stop><stop offset=".5" stop-color="#2d6a74"></stop><stop offset="1" stop-color="#0b2f3a"></stop></linearGradient></defs>
+<rect width="1280" height="480" fill="url(#sky)"></rect><circle cx="850" cy="318" r="58" fill="#ffe2b0"></circle>
+<path d="M0 400 L150 290 L270 360 L430 240 L590 370 L720 310 L860 390 L1010 270 L1140 350 L1280 280 V480 H0Z" fill="#6f9f9d"></path>
+<path d="M430 240 L590 370 L500 355 L455 300Z M1010 270 L1140 350 L1060 345Z M150 290 L270 360 L190 345Z" fill="#e8b48a"></path>
+<path d="M0 450 L210 340 L380 430 L560 380 L700 452 L940 372 L1100 440 L1280 360 V480 H0Z" fill="#2c6670"></path>
+<path d="M210 340 L380 430 L290 425Z M940 372 L1100 440 L1000 432Z" fill="#4d8486"></path>
+<rect y="462" width="1280" height="258" fill="url(#lake)"></rect>
+<path d="M800 476h104v5H800z M780 492h140v5H780z M812 508h84v5h-84z M796 526h112v4H796z" fill="#ffe2b0"></path>
+<g fill="#0a2c36"><path d="M30 350 L85 466 L59 466 L106 560 L-46 560 L1 466 L-25 466 Z"></path><path d="M110 420 L149 502 L131 502 L164 570 L56 570 L89 502 L71 502 Z"></path><path d="M185 385 L234 490 L212 490 L253 575 L117 575 L158 490 L136 490 Z"></path><path d="M262 470 L291 530 L277 530 L302 580 L222 580 L247 530 L233 530 Z"></path><path d="M1010 465 L1041 531 L1027 531 L1053 585 L967 585 L993 531 L979 531 Z"></path><path d="M1082 390 L1130 492 L1108 492 L1149 575 L1015 575 L1056 492 L1034 492 Z"></path><path d="M1160 430 L1196 507 L1180 507 L1210 570 L1110 570 L1140 507 L1124 507 Z"></path><path d="M1238 335 L1296 459 L1270 459 L1319 560 L1157 560 L1206 459 L1180 459 Z"></path><path d="M0 548 Q190 540 330 590 Q640 640 960 592 Q1120 545 1280 548 V720 H0Z"></path></g></svg>

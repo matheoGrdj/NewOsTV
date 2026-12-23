@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/accueil"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false">
+
+        <TextClock
+            android:id="@+id/heure"
+            style="@style/Texte"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/marge"
+            android:layout_marginTop="28dp"
+            android:fontFamily="@font/outfit_light"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:letterSpacing="-0.03"
+            android:textSize="84sp" />
+
+        <TextClock
+            style="@style/Texte"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/marge"
+            android:layout_marginTop="124dp"
+            android:format12Hour="EEEE d MMMM"
+            android:format24Hour="EEEE d MMMM"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="28dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/b_applis"
+                style="@style/Bouton"
+                android:background="@drawable/bouton_nuit"
+                android:drawableStart="@drawable/ic_applis"
+                android:nextFocusLeft="@id/b_applis"
+                android:text="@string/mes_applis" />
+
+            <TextView
+                android:id="@+id/b_hdmi"
+                style="@style/Bouton"
+                android:background="@drawable/bouton_nuit"
+                android:drawableStart="@drawable/ic_hdmi"
+                android:text="@string/hdmi" />
+
+            <TextView
+                android:id="@+id/b_reglages"
+                style="@style/Bouton"
+                android:background="@drawable/bouton_nuit"
+                android:drawableStart="@drawable/ic_reglages"
+                android:nextFocusRight="@id/b_reglages"
+                android:text="@string/reglages" />
+        </LinearLayout>
+
+        <fr.newostv.launcher.DockScroll
+            android:id="@+id/defilement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingStart="30dp"
+                android:paddingTop="22dp"
+                android:paddingEnd="30dp"
+                android:paddingBottom="18dp" />
+        </fr.newostv.launcher.DockScroll>
+    </FrameLayout>
+</FrameLayout>

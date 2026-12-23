@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nuit">#0A2C36</color>
+    <color name="nuit_claire">#17434F</color>
+    <color name="sable">#FFD9A0</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="brume">#B5D0D3</color>
+    <color name="voile">#99000000</color>
+</resources>

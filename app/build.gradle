@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'fr.newostv.launcher'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'fr.newostv.launcher'
+        minSdk = 26
+        targetSdk = 30          // la télé est sous Android 11 (API 30)
+        versionCode = 1
+        versionName = '1.0'
+    }
+
+    // Clé fixe, versionnée : sans elle, une nouvelle version ne pourrait pas
+    // s'installer par-dessus l'ancienne et l'ordre des applis serait perdu.
+    signingConfigs {
+        perso {
+            storeFile = file('perso.keystore')
+            storePassword = 'newostv'
+            keyAlias = 'newostv'
+            keyPassword = 'newostv'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig = signingConfigs.perso
+        }
+        debug { signingConfig = signingConfigs.perso }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    testOptions.unitTests.includeAndroidResources = true
+    // Application installée à la main, jamais sur le Play Store.
+    lint { disable 'ExpiredTargetSdkVersion', 'OldTargetApi' }
+}
+
+// Aucune bibliothèque dans l'application elle-même : elle reste minuscule et rapide.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

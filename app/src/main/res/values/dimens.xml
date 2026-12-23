@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 7 tuiles + leurs écarts remplissent exactement les 960dp d'une télé. -->
+    <dimen name="marge">36dp</dimen>
+    <dimen name="tuile_l">116dp</dimen>
+    <dimen name="tuile_h">78dp</dimen>
+    <dimen name="tuile_ecart">6dp</dimen>
+    <dimen name="tuile_rayon">13dp</dimen>
+</resources>
