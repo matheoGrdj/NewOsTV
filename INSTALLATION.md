@@ -2,6 +2,8 @@
 
 Les étapes 1 à 4 ne changent rien à ton accueil actuel. Seules les étapes 5 et 6 le remplacent, et l'étape 7 annule tout.
 
+Sur la Mi TV P1 43" (MiTV-MOOQ0), l'étape 6 est nécessaire : l'accueil d'origine a une priorité plus haute, donc l'étape 5 ne suffit pas.
+
 ## 1. Préparer la télé
 
 1. **Paramètres > Préférences relatives à l'appareil > À propos** : va sur **Build**, tout en bas, et appuie 7 fois sur OK. La télé annonce que tu es développeur.
@@ -30,6 +32,12 @@ La télé demande d'autoriser l'ordinateur : coche **Toujours autoriser**, puis 
 
 ```bash
 adb devices
+```
+
+Si la connexion échoue avec l'erreur 10060, l'adresse n'est sans doute pas la bonne. Cette ligne, dans PowerShell, cherche les appareils en mode débogage (adapte `192.168.1` à ton réseau) :
+
+```bash
+$r = 1..254 | ForEach-Object { $c = New-Object Net.Sockets.TcpClient; [pscustomobject]@{ ip = "192.168.1.$_"; c = $c; t = $c.ConnectAsync("192.168.1.$_", 5555) } }; Start-Sleep 5; $r | Where-Object { $_.c.Connected } | ForEach-Object { "Trouve : " + $_.ip }; "Recherche terminee"
 ```
 
 ### Mesurer la lenteur avant de toucher à quoi que ce soit
@@ -88,7 +96,7 @@ adb shell cmd package set-home-activity fr.newostv.launcher/.HomeActivity
 
 Appuie sur **Accueil**, puis éteins et rallume la télé. Si « Le dock » apparaît dans les deux cas, c'est fini : saute l'étape 6.
 
-## 6. Seulement si l'ancien accueil revient
+## 6. Si l'ancien accueil revient
 
 Vérifie d'abord que cette commande cite bien `fr.newostv.launcher` et `com.google.android.tvlauncher` :
 
@@ -133,9 +141,25 @@ Le nouvel accueil ne corrige que la lenteur de l'accueil. Cette étape s'occupe 
    adb reboot
    ```
 
+6. **Mettre en pause ce qui ne sert plus.** Sur cette télé, c'est ce qui prenait de la mémoire pour rien :
+
+   - l'assistant vocal (le micro de la télécommande ne cherche plus) ;
+   - les recommandations de l'ancien accueil ;
+   - PatchWall et Xiaomi TV+.
+
+   ```bash
+   adb shell 'for p in com.google.android.katniss com.google.android.tvrecommendations com.mitv.tvhome.atv com.mitv.tvhome.mitvplus; do pm disable-user --user 0 $p; done'
+   ```
+
+   Pour tout remettre :
+
+   ```bash
+   adb shell 'for p in com.google.android.katniss com.google.android.tvrecommendations com.mitv.tvhome.atv com.mitv.tvhome.mitvplus; do pm enable $p; done'
+   ```
+
 Refais ensuite les mesures de l'étape 3 et compare.
 
-Si c'est encore lent, le dernier recours est de remettre la télé à zéro (**Paramètres > Préférences relatives à l'appareil > À propos > Réinitialiser**). Cela efface tout : il faudra se reconnecter à chaque appli, puis réinstaller cet accueil.
+Si c'est encore lent, le dernier recours est de remettre la télé à zéro (**Paramètres > Préférences relatives à l'appareil > À propos > Réinitialiser**). Remets d'abord en marche tout ce que tu as mis en pause (étapes 7 et 8). Cela efface tout : il faudra se reconnecter à chaque appli, puis réinstaller cet accueil.
 
 Ne désactive pas d'applis Xiaomi ou Google au hasard, même si une liste sur internet le conseille.
 

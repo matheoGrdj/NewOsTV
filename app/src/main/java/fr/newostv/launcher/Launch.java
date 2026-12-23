@@ -12,12 +12,15 @@ import android.widget.Toast;
 final class Launch {
     private Launch() {}
 
-    static void app(Activity from, AppEntry app) {
+    /** @return faux si l'appli n'a pas pu s'ouvrir */
+    static boolean app(Activity from, AppEntry app) {
         Intent intent = new Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_LAUNCHER)
                 .setComponent(app.component)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-        if (!start(from, intent)) toast(from, from.getString(R.string.appli_erreur, app.label));
+        if (start(from, intent)) return true;
+        toast(from, from.getString(R.string.appli_erreur, app.label));
+        return false;
     }
 
     /** Ouvre la page de réglage voulue, sinon le menu complet. */

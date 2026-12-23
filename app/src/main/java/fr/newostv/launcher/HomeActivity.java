@@ -28,9 +28,13 @@ public final class HomeActivity extends Activity
     private static final String PREFS = "dock";
     private static final String KEY_ORDER = "ordre";
 
+    /** Quand faire le ménage après le retour à l'accueil ; la 2e fois rattrape ce qui démarre avec la télé. */
+    private static final long[] CLEANUP_AFTER_MS = {20_000, 120_000};
+
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private Map<String, AppEntry> installed = Collections.emptyMap();
     private DockOrder order;
+    private String lastOpened;
     private Wallpapers wallpapers;
     private String shownWallpaper = "";
 
@@ -53,6 +57,12 @@ public final class HomeActivity extends Activity
         public void onReceive(Context context, Intent intent) {
             wallpaperChanged();
         }
+    };
+
+    /** Garde la dernière appli ouverte, pour y revenir vite. */
+    private final Runnable cleanup = () -> {
+        List<String> targets = Cleanup.targets(installed.values(), lastOpened);
+        loader.execute(() -> Cleanup.run(this, targets));
     };
 
     @Override
@@ -89,11 +99,13 @@ public final class HomeActivity extends Activity
         filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         registerReceiver(clock, filter);
         wallpaperChanged();
+        for (long delay : CLEANUP_AFTER_MS) root.postDelayed(cleanup, delay);
     }
 
     @Override
     protected void onStop() {
         unregisterReceiver(clock);
+        root.removeCallbacks(cleanup);
         // La télé s'éteint ou une appli s'ouvre : on n'accepte plus de photos.
         if (overlay instanceof AddPhotosScreen) openWallpapers();
         super.onStop();
@@ -183,7 +195,7 @@ public final class HomeActivity extends Activity
         while (dock.getChildCount() > apps.size()) dock.removeViewAt(dock.getChildCount() - 1);
         while (dock.getChildCount() < apps.size()) {
             TileView tile = new TileView(this);
-            tile.setOnClickListener(v -> Launch.app(this, ((TileView) v).app()));
+            tile.setOnClickListener(v -> open(((TileView) v).app()));
             tile.setOnLongClickListener(v -> {
                 openMyApps(((TileView) v).app().pkg);
                 return true;
@@ -192,6 +204,12 @@ public final class HomeActivity extends Activity
         }
         for (int i = 0; i < apps.size(); i++) ((TileView) dock.getChildAt(i)).bind(apps.get(i));
         if (firstTime && overlay == null) focusDock(0);
+    }
+
+    private void open(AppEntry app) {
+        if (!Launch.app(this, app)) return;
+        lastOpened = app.pkg;
+        cleanup.run();
     }
 
     private void focusDock(int index) {

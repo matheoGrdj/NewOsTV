@@ -47,9 +47,13 @@ final class AppCatalog {
             boolean system = (activity.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
             if (activity.packageName.equals(context.getPackageName())) continue;
             if (into.containsKey(activity.packageName) || (system && !includeSystem)) continue;
+            // YouTube ou Netflix sont livrés avec la télé mais mis à jour depuis : ce sont des applis comme
+            // les autres. Le Play Store, lui, peut être en train d'installer quelque chose.
+            boolean updated = (activity.applicationInfo.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+            boolean essential = (system && !updated) || activity.packageName.equals("com.android.vending");
             String label = String.valueOf(info.loadLabel(pm)).trim();
             into.put(activity.packageName, new AppEntry(activity.packageName, label,
-                    new ComponentName(activity.packageName, activity.name)));
+                    new ComponentName(activity.packageName, activity.name), essential));
         }
     }
 

@@ -4,6 +4,7 @@ Un écran d'accueil sans pub pour une Xiaomi Mi TV P1 43" (Android 11) : une hor
 
 - **Installer sur la télé, ou revenir en arrière :** [INSTALLATION.md](INSTALLATION.md)
 - **Déplacer ou retirer une appli :** appui long sur OK dans le dock, ou bouton « Mes applis ».
+- **Garder la télé fluide :** l'accueil ferme les applis restées en arrière-plan quand tu en ouvres une autre, et après 20 secondes puis 2 minutes sur l'accueil. La dernière appli ouverte est épargnée, tout comme la musique en cours et les applis propres à la télé.
 - **Changer de fond d'écran, ajouter ou retirer tes photos :** bouton « Fond d'écran ». Les photos passent du téléphone à la télé par le Wi-Fi de la maison, sans passer par internet, et seulement pendant que le QR code est affiché.
 
 ## Pour développer
