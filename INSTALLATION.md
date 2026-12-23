@@ -32,6 +32,36 @@ La télé demande d'autoriser l'ordinateur : coche **Toujours autoriser**, puis 
 adb devices
 ```
 
+### Mesurer la lenteur avant de toucher à quoi que ce soit
+
+Ces commandes ne font que lire. Garde leurs réponses : elles disent d'où vient la lenteur, et serviront à comparer après.
+
+La place libre (en dessous de 1 Go environ, la télé manque de place) :
+
+```bash
+adb shell df -h /data
+```
+
+La mémoire, et les applis qui en prennent le plus :
+
+```bash
+adb shell dumpsys meminfo
+```
+
+Ce qui fait travailler la télé en ce moment :
+
+```bash
+adb shell top -b -n 1 -m 15
+```
+
+Les applis installées en plus de celles d'origine :
+
+```bash
+adb shell pm list packages -3
+```
+
+Chronomètre aussi à la main : **Accueil** jusqu'à l'affichage, puis l'ouverture de YouTube et de Netflix.
+
 ## 4. Installer et essayer
 
 Depuis le dossier où se trouve `NewOsTV.apk` :
@@ -45,6 +75,8 @@ Sur la télé, ouvre **Applis**, puis **Le dock**. Essaie tout avant de continue
 - [ ] chaque appli du dock s'ouvre ;
 - [ ] Wi-Fi, Image, Son et Bluetooth ouvrent la bonne page ;
 - [ ] HDMI affiche tes prises et bascule dessus ;
+- [ ] si tu regardes la TNT par l'antenne : son appli est bien dans **Mes applis** ;
+- [ ] le bouton micro de la télécommande lance toujours la recherche ;
 - [ ] **Fond d'écran > Ajouter mes photos** : le téléphone, sur le même Wi-Fi, lit le code et envoie une photo ;
 - [ ] les boutons Netflix et Prime de la télécommande marchent.
 
@@ -82,6 +114,31 @@ adb shell pm enable com.google.android.tvlauncher
 adb uninstall fr.newostv.launcher
 ```
 
-## 8. Quand tout marche
+## 8. Rendre la télé plus rapide
+
+Le nouvel accueil ne corrige que la lenteur de l'accueil. Cette étape s'occupe du reste. Fais une chose à la fois et regarde si ça va mieux.
+
+1. **Désinstaller les applis que tu n'utilises pas**, dans **Paramètres > Applis**.
+2. **Vider les fichiers temporaires.** Tes comptes et tes réglages ne sont pas touchés :
+
+   ```bash
+   adb shell pm trim-caches 999999999999
+   ```
+
+3. **Raccourcir les animations** : dans **Options pour les développeurs**, mets les trois « Échelle d'animation » sur **0,5x**. Pour annuler, remets **1x**.
+4. **Mettre l'ancien accueil en pause** (étape 6), même s'il ne revient pas : il ne tourne alors plus en arrière-plan. Vérifie d'abord que le nouveau s'affiche bien après un redémarrage.
+5. **Redémarrer complètement :**
+
+   ```bash
+   adb reboot
+   ```
+
+Refais ensuite les mesures de l'étape 3 et compare.
+
+Si c'est encore lent, le dernier recours est de remettre la télé à zéro (**Paramètres > Préférences relatives à l'appareil > À propos > Réinitialiser**). Cela efface tout : il faudra se reconnecter à chaque appli, puis réinstaller cet accueil.
+
+Ne désactive pas d'applis Xiaomi ou Google au hasard, même si une liste sur internet le conseille.
+
+## 9. Quand tout marche
 
 Désactive **Débogage USB** dans les options pour les développeurs : cet accès n'a plus d'utilité au quotidien. Réactive-le pour une mise à jour ou pour revenir en arrière.
