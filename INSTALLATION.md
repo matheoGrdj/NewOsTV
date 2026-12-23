@@ -45,6 +45,7 @@ Sur la télé, ouvre **Applis**, puis **Le dock**. Essaie tout avant de continue
 - [ ] chaque appli du dock s'ouvre ;
 - [ ] Wi-Fi, Image, Son et Bluetooth ouvrent la bonne page ;
 - [ ] HDMI affiche tes prises et bascule dessus ;
+- [ ] **Fond d'écran > Ajouter mes photos** : le téléphone, sur le même Wi-Fi, lit le code et envoie une photo ;
 - [ ] les boutons Netflix et Prime de la télécommande marchent.
 
 ## 5. En faire l'accueil

@@ -21,6 +21,9 @@
             android:format12Hour="HH:mm"
             android:format24Hour="HH:mm"
             android:letterSpacing="-0.03"
+            android:shadowColor="#80000000"
+            android:shadowDy="2"
+            android:shadowRadius="8"
             android:textSize="84sp" />
 
         <TextClock
@@ -31,6 +34,9 @@
             android:layout_marginTop="124dp"
             android:format12Hour="EEEE d MMMM"
             android:format24Hour="EEEE d MMMM"
+            android:shadowColor="#80000000"
+            android:shadowDy="2"
+            android:shadowRadius="8"
             android:textSize="20sp" />
 
         <LinearLayout
@@ -55,6 +61,13 @@
                 android:background="@drawable/bouton_nuit"
                 android:drawableStart="@drawable/ic_hdmi"
                 android:text="@string/hdmi" />
+
+            <TextView
+                android:id="@+id/b_fond"
+                style="@style/Bouton"
+                android:background="@drawable/bouton_nuit"
+                android:drawableStart="@drawable/ic_paysage"
+                android:text="@string/fond_ecran" />
 
             <TextView
                 android:id="@+id/b_reglages"

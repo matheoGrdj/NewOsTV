@@ -12,23 +12,23 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 /** Le panneau de droite : les réglages, ou la liste des prises HDMI. */
-final class SidePanel {
+final class SidePanel extends Overlay {
     interface Host {
         void closeOverlay();
         void openHdmi();
         void openMyApps();
+        void openWallpapers();
     }
 
-    final View view;
     private final Activity activity;
     private final ViewGroup rows;
 
     private SidePanel(Activity activity, ViewGroup parent, Host host, int title) {
+        super(parent, R.layout.panneau);
         this.activity = activity;
-        view = LayoutInflater.from(activity).inflate(R.layout.panneau, parent, false);
         rows = view.findViewById(R.id.lignes);
         ((TextView) view.findViewById(R.id.titre)).setText(title);
-        view.findViewById(R.id.b_fermer).setOnClickListener(v -> host.closeOverlay());
+        onClick(R.id.b_fermer, host::closeOverlay);
     }
 
     static SidePanel settings(Activity a, ViewGroup parent, Host host) {
@@ -39,6 +39,7 @@ final class SidePanel {
         p.page(R.drawable.ic_bluetooth, R.string.bluetooth, R.string.bluetooth_d, Settings.ACTION_BLUETOOTH_SETTINGS);
         p.row(R.drawable.ic_hdmi, a.getString(R.string.prises_hdmi), a.getString(R.string.prises_hdmi_d), v -> host.openHdmi());
         p.row(R.drawable.ic_applis, a.getString(R.string.mes_applis), a.getString(R.string.mes_applis_d), v -> host.openMyApps());
+        p.row(R.drawable.ic_paysage, a.getString(R.string.fond_ecran), a.getString(R.string.fond_ecran_d), v -> host.openWallpapers());
         p.page(R.drawable.ic_tous, R.string.tous_reglages, R.string.tous_reglages_d, Settings.ACTION_SETTINGS);
         return p;
     }
@@ -67,7 +68,13 @@ final class SidePanel {
         }
     }
 
-    void focusFirst() {
+    @Override
+    boolean hidesHome() {
+        return false;
+    }
+
+    @Override
+    void focusStart() {
         View first = rows.getChildAt(0);
         if (!first.requestFocus()) view.findViewById(R.id.b_fermer).requestFocus();
     }

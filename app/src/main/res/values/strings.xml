@@ -36,4 +36,33 @@
     <string name="aide_choisir">Choisis une appli pour la déplacer ou la retirer.</string>
     <string name="aide_deplacer">%s : déplace avec les flèches gauche et droite, puis OK pour poser.</string>
     <string name="appli_erreur">%s ne s’ouvre pas.</string>
+
+    <string name="fond_ecran">Fond d’écran</string>
+    <string name="fond_ecran_d">Paysages, mes photos</string>
+    <string name="mes_photos">Mes photos</string>
+    <string name="paysages">Paysages</string>
+    <string name="une_photo">Une de mes photos</string>
+    <string name="un_paysage">Un paysage</string>
+    <string name="aucune_photo">Aucune photo pour l’instant : appuie sur « Ajouter mes photos ».</string>
+    <string name="ajouter_photos">Ajouter mes photos</string>
+    <string name="rythme_jour">Change chaque jour</string>
+    <string name="rythme_heure">Change chaque heure</string>
+    <string name="rythme_jamais">Ne change pas</string>
+    <string name="remettre_paysages">Remettre les paysages retirés</string>
+    <string name="afficher">Afficher maintenant</string>
+    <string name="annuler">Annuler</string>
+    <string name="effacer_photo">Effacer de la télé</string>
+    <string name="retirer_paysage">Retirer ce paysage</string>
+    <string name="aide_fond">Tes photos et les paysages s’affichent en alternance. Choisis une image pour l’afficher ou la retirer.</string>
+    <string name="aide_photo">Cette photo est à toi. L’effacer ici ne touche pas à celle de ton téléphone.</string>
+    <string name="aide_paysage">Un paysage retiré peut revenir plus tard.</string>
+    <string name="etapes">1. Vérifie que ton téléphone est sur le même Wi-Fi que la télé.\n2. Scanne ce code avec l’appareil photo.\n3. Choisis tes photos : elles arrivent ici.</string>
+    <string name="adresse">Le code ne marche pas ? Ouvre cette adresse :\n%s</string>
+    <string name="en_attente">En attente de tes photos…</string>
+    <string name="pas_de_reseau">La télé n’est pas connectée au réseau. Connecte-la au Wi-Fi dans les réglages, puis reviens ici.</string>
+    <plurals name="photos_recues">
+        <item quantity="one">%d photo reçue</item>
+        <item quantity="many">%d photos reçues</item>
+        <item quantity="other">%d photos reçues</item>
+    </plurals>
 </resources>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos de la télé</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a2c36;color:#fff;font:17px/1.45 system-ui,sans-serif;padding:28px 20px 48px;max-width:640px;margin-inline:auto}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 12px}
+p{margin:0 0 20px;color:#b5d0d3}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+label{display:block;text-align:center;background:#ffd9a0;color:#0a2c36;font-weight:700;font-size:19px;padding:18px;border-radius:16px;cursor:pointer}
+input:focus-visible+label{outline:3px solid #fff;outline-offset:3px}
+label.off{opacity:.55;pointer-events:none}
+#etat{min-height:26px;margin:16px 0 0;color:#fff;font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+li{background:#17434f;border-radius:14px;overflow:hidden}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+button{width:100%;min-height:46px;border:0;background:none;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Photos de la télé</h1>
+<p>Choisis des photos : elles rejoignent les fonds d’écran de la télé. Laisse le QR code affiché pendant l’envoi.</p>
+<input id="choix" type="file" accept="image/*" multiple>
+<label for="choix" id="bouton">Choisir des photos</label>
+<p id="etat" role="status"></p>
+<h2 id="titre">Mes photos sur la télé</h2>
+<ul id="liste"></ul>
+<script>
+const base = location.pathname.replace(/\/$/, ''), $ = (id) => document.getElementById(id);
+
+async function afficher() {
+  const r = await fetch(base + '/photos');
+  if (!r.ok) throw new Error(await r.text());
+  const noms = await r.json();
+  $('titre').textContent = noms.length ? 'Mes photos sur la télé (' + noms.length + ')' : 'Aucune photo à toi pour l’instant';
+  $('liste').replaceChildren(...noms.map((nom) => {
+    const li = document.createElement('li'), img = new Image(), b = document.createElement('button');
+    img.src = base + '/photos/' + nom; img.alt = ''; img.loading = 'lazy';
+    b.textContent = 'Retirer';
+    b.onclick = async () => {
+      if (b.dataset.sur !== '1') { b.dataset.sur = '1'; b.textContent = 'Retirer vraiment ?'; setTimeout(() => { b.dataset.sur = ''; b.textContent = 'Retirer'; }, 4000); return; }
+      try { await fetch(base + '/photos/' + nom, { method: 'DELETE' }); await afficher(); } catch (e) { perdu(); }
+    };
+    li.append(img, b);
+    return li;
+  }));
+}
+
+// Réduite sur le téléphone : l'envoi est rapide, et les formats iPhone deviennent du JPEG.
+async function reduire(fichier) {
+  const url = URL.createObjectURL(fichier);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok, non) => c.toBlob((b) => b ? ok(b) : non(new Error('illisible')), 'image/jpeg', .88));
+  } finally { URL.revokeObjectURL(url); }
+}
+
+function perdu() { $('etat').textContent = 'La télé ne répond plus. Affiche de nouveau le QR code et scanne-le.'; }
+
+$('choix').onchange = async () => {
+  const fichiers = [...$('choix').files];
+  let envoyees = 0, ratees = 0, raison = '';
+  $('bouton').classList.add('off');
+  for (const [i, f] of fichiers.entries()) {
+    $('etat').textContent = 'Envoi de la photo ' + (i + 1) + ' sur ' + fichiers.length + '…';
+    let photo;
+    try { photo = await reduire(f); } catch (e) { ratees++; raison = 'format non reconnu'; continue; }
+    try {
+      const r = await fetch(base + '/photos', { method: 'POST', body: photo });
+      if (r.ok) envoyees++; else { ratees++; raison = await r.text(); }
+    } catch (e) { ratees += fichiers.length - i; raison = 'la télé ne répond plus'; break; }
+  }
+  $('choix').value = '';
+  $('bouton').classList.remove('off');
+  $('etat').textContent = (envoyees ? envoyees + (envoyees > 1 ? ' photos ajoutées. ' : ' photo ajoutée. ') : '')
+    + (ratees ? ratees + (ratees > 1 ? ' photos refusées' : ' photo refusée') + ' : ' + raison + '.' : '');
+  afficher().catch(perdu);
+};
+afficher().catch(perdu);
+</script>
+</body>
+</html>

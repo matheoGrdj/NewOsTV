@@ -1,0 +1,86 @@
+Crédits des paysages livrés avec NewOsTV
+
+Photos tirées de paquets de fonds d'écran d'Ubuntu, recadrées et réduites en 1920 x 1080.
+Auteur et licence repris du fichier « copyright » de chaque paquet.
+CC-BY-SA-4.0 : https://creativecommons.org/licenses/by-sa/4.0/
+CC0 : https://creativecommons.org/publicdomain/zero/1.0/
+
+01-lac-de-montagne.jpg
+  auteur : William Beckwith
+  licence : CC-BY-SA-4.0
+  source : mountain-lake_by_william_beckwith.jpg, paquet budgie-wallpapers-focal
+
+02-plage-vue-du-ciel.jpg
+  auteur : Nattu Adan
+  licence : CC-BY-SA-4.0
+  source : nattu-adnan-328570.jpg, paquet ubuntu-mate-wallpapers-photos
+
+03-voie-lactee.jpg
+  auteur : Kristopher Roller
+  licence : CC-BY-SA-4.0
+  source : kristopher-roller-110203.jpg, paquet ubuntu-mate-wallpapers-photos
+
+04-yosemite.jpg
+  auteur : Tommy Lisbin
+  licence : CC-BY-SA-4.0
+  source : tommy-lisbin-189189.jpg, paquet ubuntu-mate-wallpapers-photos
+
+05-jardins-de-the.jpg
+  auteur : Budgie Desktop Developers
+  licence : CC0-1.0
+  source : tea-gardens.jpg, paquet budgie-backgrounds
+
+06-desert.jpg
+  auteur : Budgie Desktop Developers
+  licence : CC0-1.0
+  source : extreme-desert-hike.jpg, paquet budgie-backgrounds
+
+07-sous-bois.jpg
+  auteur : gregor
+  licence : CC-BY-SA-4.0
+  source : in_the_woods_by_gregor.jpg, paquet budgie-wallpapers-jammy
+
+08-falaises-vertes.jpg
+  auteur : Andrew Ridley
+  licence : CC-BY-SA-4.0
+  source : andrew-ridley-54228.jpg, paquet ubuntu-mate-wallpapers-photos
+
+09-nuit-en-montagne.jpg
+  auteur : Štefan Štefančík
+  licence : CC-BY-SA-4.0
+  source : stefan-stefancik-105374.jpg, paquet ubuntu-mate-wallpapers-photos
+
+10-plage-aux-rochers.jpg
+  auteur : Jacob Vlijm
+  licence : CC0
+  source : beachrock_by_jacob_vlijm.jpg, paquet budgie-wallpapers-lunar
+
+11-lac-enneige.jpg
+  auteur : Budgie Desktop Developers
+  licence : CC0-1.0
+  source : lake-sherburne.jpg, paquet budgie-backgrounds
+
+12-arbre-au-couchant.jpg
+  auteur : Aabhas Lall
+  licence : CC-BY-SA-4.0
+  source : lonely_tree_by_aabhas_lall.jpg, paquet budgie-wallpapers-focal
+
+13-lac-aux-pierres.jpg
+  auteur : sigisagi
+  licence : CC-BY-SA-4.0
+  source : stones_in_lake_and_blue_mountains_by_sigisagi.jpg, paquet budgie-wallpapers-jammy
+
+14-ilots-rouges.jpg
+  auteur : sigisagi
+  licence : CC-BY-SA-4.0
+  source : ocean_by_sigi_sagi.jpg, paquet budgie-wallpapers-noble
+
+15-arbre-dans-la-prairie.jpg
+  auteur : Johann Siemens
+  licence : CC-BY-SA-4.0
+  source : johann-siemens-591.jpg, paquet ubuntu-mate-wallpapers-photos
+
+16-montagne-dans-la-brume.jpg
+  auteur : Matteo Botto
+  licence : CC-BY-SA-4.0
+  source : matteo-botto-16023.jpg, paquet ubuntu-mate-wallpapers-photos

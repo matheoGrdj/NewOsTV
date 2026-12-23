@@ -2,7 +2,6 @@ package fr.newostv.launcher;
 
 import android.app.Activity;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.GridLayout;
@@ -11,7 +10,7 @@ import android.widget.TextView;
 import java.util.List;
 
 /** L'écran « Mes applis » : déplacer, retirer, ajouter. */
-final class MyAppsScreen {
+final class MyAppsScreen extends Overlay {
     interface Host {
         List<AppEntry> dockApps();
         List<AppEntry> otherApps();
@@ -21,7 +20,6 @@ final class MyAppsScreen {
         void closeOverlay();
     }
 
-    final View view;
     private final Activity activity;
     private final Host host;
     private final GridLayout onHome;
@@ -32,36 +30,39 @@ final class MyAppsScreen {
     private String picked;
 
     MyAppsScreen(Activity activity, ViewGroup parent, Host host, String picked) {
+        super(parent, R.layout.mes_applis);
         this.activity = activity;
         this.host = host;
         this.picked = picked;
-        view = LayoutInflater.from(activity).inflate(R.layout.mes_applis, parent, false);
         onHome = view.findViewById(R.id.grille_accueil);
         others = view.findViewById(R.id.grille_ajout);
         actions = view.findViewById(R.id.actions);
         help = view.findViewById(R.id.aide);
         install = installButton();
-        view.findViewById(R.id.b_termine).setOnClickListener(v -> host.closeOverlay());
-        view.findViewById(R.id.b_gauche).setOnClickListener(v -> move(-1, false));
-        view.findViewById(R.id.b_droite).setOnClickListener(v -> move(1, false));
-        view.findViewById(R.id.b_poser).setOnClickListener(v -> drop());
-        view.findViewById(R.id.b_retirer).setOnClickListener(v -> removePicked());
+        onClick(R.id.b_termine, host::closeOverlay);
+        onClick(R.id.b_gauche, () -> move(-1, false));
+        onClick(R.id.b_droite, () -> move(1, false));
+        onClick(R.id.b_poser, this::drop);
+        onClick(R.id.b_retirer, this::removePicked);
         render();
     }
 
-    /** @return vrai si Retour a servi à poser l'appli en main */
+    /** Retour pose d'abord l'appli que l'on a en main. */
+    @Override
     boolean onBack() {
         if (picked == null) return false;
         drop();
         return true;
     }
 
+    @Override
     void focusStart() {
         int i = Math.max(0, indexOf(picked));
         View target = onHome.getChildCount() > 0 ? onHome.getChildAt(i) : others.getChildAt(0);
         target.requestFocus();
     }
 
+    @Override
     void render() {
         List<AppEntry> dock = host.dockApps();
         if (picked != null && indexOf(picked) < 0) picked = null;

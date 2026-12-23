@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nuit"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/marge"
+        android:paddingTop="26dp"
+        android:paddingEnd="@dimen/marge">
+
+        <TextView
+            style="@style/Texte"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/outfit_bold"
+            android:text="@string/fond_ecran"
+            android:textSize="31sp" />
+
+        <TextView
+            android:id="@+id/b_termine"
+            style="@style/Bouton"
+            android:layout_marginEnd="0dp"
+            android:text="@string/termine" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/aide"
+        style="@style/Texte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/marge"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/marge"
+        android:layout_marginBottom="12dp"
+        android:maxLines="1"
+        android:textColor="@color/brume"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:id="@+id/boutons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="@dimen/marge">
+
+        <TextView
+            android:id="@+id/b_ajouter"
+            style="@style/Bouton"
+            android:text="@string/ajouter_photos" />
+
+        <TextView
+            android:id="@+id/b_rythme"
+            style="@style/Bouton"
+            android:text="@string/rythme_jour" />
+
+        <TextView
+            android:id="@+id/b_remettre"
+            style="@style/Bouton"
+            android:text="@string/remettre_paysages"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="@dimen/marge"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/b_afficher"
+            style="@style/Bouton"
+            android:text="@string/afficher" />
+
+        <TextView
+            android:id="@+id/b_retirer"
+            style="@style/Bouton"
+            android:text="@string/retirer_paysage" />
+
+        <TextView
+            android:id="@+id/b_annuler"
+            style="@style/Bouton"
+            android:text="@string/annuler" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:focusable="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="28dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="vertical"
+            android:paddingStart="30dp"
+            android:paddingEnd="30dp">
+
+            <TextView
+                style="@style/Texte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/tuile_ecart"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/outfit_bold"
+                android:text="@string/mes_photos"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/aucune_photo"
+                style="@style/Texte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/tuile_ecart"
+                android:layout_marginTop="4dp"
+                android:text="@string/aucune_photo"
+                android:textColor="@color/brume"
+                android:textSize="16sp" />
+
+            <GridLayout
+                android:id="@+id/grille_photos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:columnCount="4" />
+
+            <TextView
+                style="@style/Texte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/tuile_ecart"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/outfit_bold"
+                android:text="@string/paysages"
+                android:textSize="20sp" />
+
+            <GridLayout
+                android:id="@+id/grille_paysages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:columnCount="4" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

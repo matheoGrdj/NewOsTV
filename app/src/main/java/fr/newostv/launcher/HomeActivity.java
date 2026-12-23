@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,29 +18,40 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** L'écran d'accueil : horloge, trois boutons, dock. */
-public final class HomeActivity extends Activity implements SidePanel.Host, MyAppsScreen.Host {
+/** L'écran d'accueil : fond d'écran, horloge, boutons, dock. */
+public final class HomeActivity extends Activity
+        implements SidePanel.Host, MyAppsScreen.Host, WallpaperScreen.Host, AddPhotosScreen.Host {
     private static final String PREFS = "dock";
     private static final String KEY_ORDER = "ordre";
 
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private Map<String, AppEntry> installed = Collections.emptyMap();
     private DockOrder order;
+    private Wallpapers wallpapers;
+    private String shownWallpaper = "";
 
     private ViewGroup root;
     private ViewGroup home;
     private LinearLayout dock;
-    private View overlay;
-    private MyAppsScreen myApps;
+    private Overlay overlay;
     private View focusBeforeOverlay;
 
     private final BroadcastReceiver packages = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             reload(intent.getData() == null ? null : intent.getData().getSchemeSpecificPart());
+        }
+    };
+
+    /** Chaque minute, tant que l'accueil est visible : est-il temps de changer d'image ? */
+    private final BroadcastReceiver clock = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            wallpaperChanged();
         }
     };
 
@@ -52,6 +65,8 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
         findViewById(R.id.b_applis).setOnClickListener(v -> openMyApps());
         findViewById(R.id.b_hdmi).setOnClickListener(v -> openHdmi());
         findViewById(R.id.b_reglages).setOnClickListener(v -> openSettings());
+        findViewById(R.id.b_fond).setOnClickListener(v -> openWallpapers());
+        wallpapers = new Wallpapers(this);
 
         String saved = prefs().getString(KEY_ORDER, null);
         if (saved != null) order = DockOrder.parse(saved);
@@ -67,7 +82,26 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        IntentFilter filter = new IntentFilter(Intent.ACTION_TIME_TICK);
+        filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+        registerReceiver(clock, filter);
+        wallpaperChanged();
+    }
+
+    @Override
+    protected void onStop() {
+        unregisterReceiver(clock);
+        // La télé s'éteint ou une appli s'ouvre : on n'accepte plus de photos.
+        if (overlay instanceof AddPhotosScreen) openWallpapers();
+        super.onStop();
+    }
+
+    @Override
     protected void onDestroy() {
+        if (overlay != null) overlay.onClosed();
         unregisterReceiver(packages);
         loader.shutdownNow();
         super.onDestroy();
@@ -85,7 +119,7 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
     /** Un écran d'accueil ne se quitte pas avec Retour. */
     @Override
     public void onBackPressed() {
-        if (myApps != null && myApps.onBack()) return;
+        if (overlay == null || overlay.onBack()) return;
         closeOverlay();
     }
 
@@ -140,7 +174,7 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
 
     private void renderAll() {
         renderDock();
-        if (myApps != null) myApps.render();
+        if (overlay != null) overlay.render();
     }
 
     private void renderDock() {
@@ -211,19 +245,36 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
         renderDock();
     }
 
+    // --- Fond d'écran --------------------------------------------------------
+
+    /** Affiche l'image du moment, si ce n'est pas déjà celle qu'on voit. */
+    @Override
+    public void wallpaperChanged() {
+        String id = wallpapers.current();
+        if (isDestroyed() || Objects.equals(id, shownWallpaper)) return;
+        shownWallpaper = id;
+        if (overlay instanceof WallpaperScreen) overlay.render();
+        int w = getResources().getDisplayMetrics().widthPixels;
+        int h = getResources().getDisplayMetrics().heightPixels;
+        loader.execute(() -> {
+            Bitmap picture = wallpapers.load(id, w, h);
+            runOnUiThread(() -> {
+                if (!isDestroyed() && Objects.equals(id, shownWallpaper)) {
+                    getWindow().setBackgroundDrawable(new BitmapDrawable(getResources(), picture));
+                }
+            });
+        });
+    }
+
     // --- Écrans par-dessus l'accueil ----------------------------------------
 
     private void openSettings() {
-        SidePanel panel = SidePanel.settings(this, root, this);
-        show(panel.view);
-        panel.focusFirst();
+        show(SidePanel.settings(this, root, this));
     }
 
     @Override
     public void openHdmi() {
-        SidePanel panel = SidePanel.hdmi(this, root, this);
-        show(panel.view);
-        panel.focusFirst();
+        show(SidePanel.hdmi(this, root, this));
     }
 
     @Override
@@ -233,34 +284,50 @@ public final class HomeActivity extends Activity implements SidePanel.Host, MyAp
 
     private void openMyApps(String picked) {
         if (order == null) return; // liste des applis pas encore lue
-        MyAppsScreen screen = new MyAppsScreen(this, root, this, picked);
-        show(screen.view);
-        myApps = screen;
-        home.setVisibility(View.INVISIBLE);
-        screen.focusStart();
+        show(new MyAppsScreen(this, root, this, picked));
     }
 
-    private void show(View next) {
+    @Override
+    public void openWallpapers() {
+        show(new WallpaperScreen(this, root, this, wallpapers, loader));
+    }
+
+    @Override
+    public void openAddPhotos() {
+        show(new AddPhotosScreen(this, root, this, wallpapers));
+    }
+
+    private void show(Overlay next) {
         if (overlay == null) focusBeforeOverlay = home.findFocus();
-        View old = overlay;
+        Overlay old = overlay;
         overlay = next;
-        root.addView(next);
-        // L'accueil reste visible derrière, mais la télécommande ne doit plus l'atteindre.
+        root.addView(next.view);
+        // L'accueil reste parfois visible derrière, mais la télécommande ne doit plus l'atteindre.
         home.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
-        if (old != null) root.removeView(old);
+        next.focusStart();
+        home.setVisibility(next.hidesHome() ? View.INVISIBLE : View.VISIBLE);
+        if (old != null) discard(old);
     }
 
     @Override
     public void closeOverlay() {
         if (overlay == null) return;
-        View old = overlay;
+        Overlay old = overlay;
         overlay = null;
-        myApps = null;
         home.setVisibility(View.VISIBLE);
         home.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         if (focusBeforeOverlay == null || !focusBeforeOverlay.isAttachedToWindow() || !focusBeforeOverlay.requestFocus()) {
             focusDock(0);
         }
-        root.removeView(old);
+        discard(old);
+    }
+
+    private void discard(Overlay old) {
+        root.removeView(old.view);
+        old.onClosed();
+    }
+
+    Overlay overlay() {
+        return overlay;
     }
 }

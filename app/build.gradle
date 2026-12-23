@@ -8,8 +8,8 @@ android {
         applicationId = 'fr.newostv.launcher'
         minSdk = 26
         targetSdk = 30          // la télé est sous Android 11 (API 30)
-        versionCode = 1
-        versionName = '1.0'
+        versionCode = 2
+        versionName = '1.1'
     }
 
     // Clé fixe, versionnée : sans elle, une nouvelle version ne pourrait pas
@@ -35,13 +35,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    testOptions.unitTests.includeAndroidResources = true
+    testOptions.unitTests {
+        includeAndroidResources = true
+        all { maxParallelForks = 3 }
+    }
     // Application installée à la main, jamais sur le Play Store.
     lint { disable 'ExpiredTargetSdkVersion', 'OldTargetApi' }
 }
 
-// Aucune bibliothèque dans l'application elle-même : elle reste minuscule et rapide.
 dependencies {
+    implementation 'com.google.zxing:core:3.5.3' // dessine le QR code ; seule bibliothèque de l'application
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
 }
